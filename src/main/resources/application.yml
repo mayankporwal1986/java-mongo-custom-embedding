@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/embedding_service}
+  application:
+    name: embedding-service
+
+# Custom embedding configuration
+embedding:
+  dimension: 1536
+  vocabulary-size: 50000
+  ngram-size: 3
+  min-word-frequency: 2
+  use-idf: true
+  normalize-vectors: true
+
+logging:
+  level:
+    org.porwalsoft.embeddingservice: DEBUG
+    org.springframework.data.mongodb: DEBUG
